@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CareerTrack - a student placement and job application tracker.">
+  <title>CareerTrack | Placement Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="CareerTrack home">
+        <span class="brand-mark">C</span><span>CareerTrack</span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-link active" data-view="overview"><span>▦</span> Overview</button>
+        <button class="nav-link" data-view="applications"><span>▤</span> Applications</button>
+        <button class="nav-link" data-view="interviews"><span>◷</span> Interviews</button>
+        <button class="nav-link" data-view="preparation"><span>✓</span> Preparation</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="side-label">YOUR GOAL</div>
+        <div class="goal-card">
+          <div class="goal-icon">↗</div>
+          <strong>One step closer</strong>
+          <p>Keep your applications and preparation moving forward.</p>
+        </div>
+        <div class="profile">
+          <div class="avatar">JD</div>
+          <div><strong>Job Seeker</strong><small>Placement workspace</small></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Toggle menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="pageName">Overview</strong></div>
+        <div class="top-actions">
+          <span class="today-label" id="todayLabel"></span>
+          <button class="btn btn-primary btn-small" id="topAddBtn">＋ Add application</button>
+        </div>
+      </header>
+
+      <section class="view active" id="overviewView">
+        <div class="welcome-row">
+          <div><p class="eyebrow">YOUR CAREER COMMAND CENTER</p><h1>Good to see you<span class="accent">.</span></h1>
+            <p class="muted">A clear view of your job search, interviews and next steps.</p></div>
+          <div class="welcome-chip"><span class="pulse"></span> Keep your momentum</div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Total applications</span><span class="stat-icon blue">▤</span></div><strong id="statTotal">0</strong><small>Roles you are tracking</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Interviews</span><span class="stat-icon purple">◷</span></div><strong id="statInterviews">0</strong><small>Interview-stage applications</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Offers</span><span class="stat-icon green">✦</span></div><strong id="statOffers">0</strong><small>Offers received</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Tasks completed</span><span class="stat-icon orange">✓</span></div><strong id="statTasks">0%</strong><small>Your preparation progress</small></article>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel chart-panel">
+            <div class="panel-heading"><div><h2>Application pipeline</h2><p class="muted">Your current application status</p></div><button class="text-button" data-goto="applications">View all →</button></div>
+            <div class="pipeline" id="pipeline"></div>
+            <div class="pipeline-legend"><span><i class="dot applied"></i>Applied</span><span><i class="dot interview"></i>Interview</span><span><i class="dot offer"></i>Offer</span><span><i class="dot rejected"></i>Closed</span></div>
+          </section>
+          <section class="panel activity-panel">
+            <div class="panel-heading"><div><h2>Upcoming interviews</h2><p class="muted">Be ready for what's next</p></div><button class="text-button" data-goto="interviews">View all →</button></div>
+            <div id="upcomingList" class="upcoming-list"></div>
+          </section>
+        </div>
+
+        <section class="panel table-panel">
+          <div class="panel-heading"><div><h2>Recent applications</h2><p class="muted">A quick look at your latest activity</p></div><button class="text-button" data-goto="applications">All applications →</button></div>
+          <div class="table-wrap"><table><thead><tr><th>COMPANY & ROLE</th><th>DATE APPLIED</th><th>STATUS</th></tr></thead><tbody id="recentTable"></tbody></table></div>
+        </section>
+      </section>
+
+      <section class="view" id="applicationsView">
+        <div class="page-heading"><div><p class="eyebrow">JOB SEARCH</p><h1>Applications</h1><p class="muted">Track every opportunity from application to outcome.</p></div><button class="btn btn-primary" id="addAppBtn">＋ Add application</button></div>
+        <section class="panel">
+          <div class="toolbar"><input id="searchInput" class="search-input" type="search" placeholder="Search company or role..." aria-label="Search applications">
+            <select id="statusFilter" aria-label="Filter by status"><option value="all">All statuses</option><option>Applied</option><option>Interview</option><option>Offer</option><option>Rejected</option></select></div>
+          <div class="table-wrap"><table><thead><tr><th>COMPANY & ROLE</th><th>DATE APPLIED</th><th>STATUS</th><th>NOTES</th><th></th></tr></thead><tbody id="applicationsTable"></tbody></table></div>
+          <div class="empty-state hidden" id="emptyApps">No applications found. Add your first opportunity.</div>
+          <div class="panel-footer"><span id="applicationCount">0 applications</span><button class="btn btn-outline btn-small" id="exportBtn">↓ Export CSV</button></div>
+        </section>
+      </section>
+
+      <section class="view" id="interviewsView">
+        <div class="page-heading"><div><p class="eyebrow">BE INTERVIEW-READY</p><h1>Interviews</h1><p class="muted">Review interview dates and keep your preparation focused.</p></div><button class="btn btn-primary" id="interviewAddBtn">＋ Add interview</button></div>
+        <div class="interview-grid" id="interviewCards"></div>
+        <div class="panel tip-panel"><div class="tip-icon">✦</div><div><h3>Interview reminder</h3><p>Research the company, revise the job description, practise explaining your projects and prepare questions for the interviewer.</p></div></div>
+      </section>
+
+      <section class="view" id="preparationView">
+        <div class="page-heading"><div><p class="eyebrow">BUILD YOUR SKILLS</p><h1>Preparation checklist</h1><p class="muted">Turn your placement goals into small, trackable actions.</p></div><div class="progress-pill" id="prepProgress">0% complete</div></div>
+        <div class="prep-layout">
+          <section class="panel prep-panel"><div class="panel-heading"><div><h2>My preparation plan</h2><p class="muted">Tick an item when you complete it.</p></div></div><div id="taskList" class="task-list"></div></section>
+          <section class="panel focus-panel"><div class="focus-circle" id="focusCircle"><span id="focusPercent">0%</span></div><h2>Progress overview</h2><p class="muted">Consistency matters more than doing everything at once.</p><div class="focus-note">Choose one important task and give it your full attention today.</div></section>
+        </div>
+      </section>
+      <footer class="footer">CareerTrack <span>•</span> Student Placement & Job Tracker <span>•</span> Demo data is stored in this browser</footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="appModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <form class="modal" id="applicationForm">
+      <div class="modal-head"><div><p class="eyebrow">TRACK AN OPPORTUNITY</p><h2 id="modalTitle">Add application</h2></div><button type="button" class="close-btn" id="closeModal" aria-label="Close">×</button></div>
+      <label>Company name<input name="company" required maxlength="60" placeholder="e.g. Example Technologies"></label>
+      <label>Job role<input name="role" required maxlength="60" placeholder="e.g. Java Developer"></label>
+      <div class="form-row"><label>Date applied<input name="date" type="date" required></label><label>Status<select name="status"><option>Applied</option><option>Interview</option><option>Offer</option><option>Rejected</option></select></label></div>
+      <label>Notes <textarea name="notes" rows="3" maxlength="180" placeholder="Recruiter contact, job link, next step..."></textarea></label>
+      <div class="modal-actions"><button type="button" class="btn btn-outline" id="cancelModal">Cancel</button><button type="submit" class="btn btn-primary">Save application</button></div>
+    </form>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
